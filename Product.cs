@@ -1,0 +1,54 @@
+using System;
+
+namespace InventoryOOP
+{
+    public abstract class Product
+    {
+        private string name;
+        private decimal price;
+        private int quantity;
+
+        public string Id { get; private set; }
+        public string Name
+        {
+            get => name;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Name is required.");
+                name = value.Trim();
+            }
+        }
+        public decimal Price
+        {
+            get => price;
+            set
+            {
+                if (value <= 0) throw new ArgumentException("Price must be greater than zero.");
+                price = value;
+            }
+        }
+        public int Quantity
+        {
+            get => quantity;
+            set
+            {
+                if (value < 0) throw new ArgumentException("Quantity cannot be negative.");
+                quantity = value;
+            }
+        }
+
+        protected Product(string id, string name, decimal price, int quantity)
+        {
+            if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Product ID is required.");
+            Id = id.Trim().ToUpperInvariant();
+            Name = name;
+            Price = price;
+            Quantity = quantity;
+        }
+
+        public abstract string Type { get; }
+        public virtual decimal FinalPrice => Price;
+        public virtual string Note => "";
+        public decimal StockValue => FinalPrice * Quantity;
+    }
+}

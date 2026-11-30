@@ -1,0 +1,27 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{62A59109-4553-43E3-87E9-8F0D12CD751A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>InventoryOOP</RootNamespace>
+    <AssemblyName>InventoryOOP</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DebugSymbols Condition="'$(Configuration)' == 'Debug'">true</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Compile Include="Product.cs" />
+    <Compile Include="GeneralProduct.cs" />
+    <Compile Include="PerishableProduct.cs" />
+    <Compile Include="Inventory.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="InventoryForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="InventoryForm.Designer.cs"><DependentUpon>InventoryForm.cs</DependentUpon></Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
